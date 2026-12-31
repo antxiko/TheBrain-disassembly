@@ -1,0 +1,8 @@
+# Notas de The Brain. D datos. El programa en BASIC lleva las suyas en src/programa.notes
+D 0x8000 0x8010 cabecera "AB", sin INIT ni nada mas que la direccion del programa en BASIC, 0x8012
+D 0x8010 0x8012 donde_la_firma 0xBFF0: donde esta la marca "ASCII-MSX". No lo lee nadie
+D 0x8012 0x8013 cero_del_basic El cero que el BASIC exige delante del programa
+D 0x8013 0xBAA5 programa El programa en BASIC: ver src/brain.bas
+D 0xBAA5 0xBAB2 resto_memoria Restos de memoria. No los lee nadie
+D 0xBAB2 0xBFF0 resto_mole Restos: estos bytes estan tambien, y en la misma direccion, en Mole, otro cartucho de ASCII de 1983. No los lee ni los ejecuta nadie
+D 0xBFF0 0xC000 firma "ASCII-MSX" y siete bytes: una marca que no lee nadie

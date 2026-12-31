@@ -1,0 +1,318 @@
+# Lo que hace cada linea del programa en BASIC. tools/listado.py lo junta con los bytes del cartucho y lo mete en src/brain.asm.
+#   B linea  titulo de un bloque          R linea  nombre de una rutina (lo que se llama con GOSUB)
+#   C linea o desde-hasta  comentario     V variable  que guarda
+B 10 LA FICHA (comentarios del autor)
+C 10-95 El titulo y quien lo hizo: H. Nagahara, el 29 de agosto de 1983, con musica de M. Ohkuma. "Gracias"
+B 100 PREPARAR EL PROGRAMA
+C 100 Letrero del autor: arranque
+C 110 2.000 bytes para textos, pantalla negra de 32 columnas y todas las variables enteras
+C 120 Las listas. La secuencia, SQ, admite 1.000 pasos
+C 130-140 Los cuatro dibujos de sprite, de las lineas 60000: la mano abierta, la misma al reves, y las dos manos que senalan
+C 150 FNR(Z): un numero al azar de 0 a Z
+C 160-170 Los trozos del dibujo de la palanca: cada direccion, 2x2 caracteres, apagada o encendida
+C 180-190 Los del boton: seis caracteres de ancho, suelto o apretado
+C 200 Baraja el azar con el reloj
+B 1000 UNA PARTIDA
+C 1000 Letrero del autor: el juego
+C 1010 La portada y las preguntas; al volver, baraja otra vez
+C 1020-1080 Busca los datos segun cuantas casillas haya: de 3 a 8. N es siempre una menos
+C 1090 Que casilla da cada direccion de la palanca, sin boton y con el
+C 1100 Donde va la mano de cada casilla
+C 1110 Donde se pinta cada casilla
+C 1120 El color, el caracter y la nota de cada una
+C 1130 Que direcciones se encienden en el dibujo de la palanca
+C 1135 Los marcadores a cero
+C 1140 A jugar
+C 1150 La clasificacion
+C 1160 "RETURN para jugar otra vez con los mismos jugadores y casillas; otra tecla, no"
+C 1165 Se come las teclas que hubiera pendientes
+C 1170-1190 Espera un rato a que se pulse algo
+C 1200 RETURN: otra partida igual. Si no, a la portada
+B 10000 LA PORTADA Y LAS PREGUNTAS
+C 10000 Letrero del autor: demostracion
+R 10000 portada_y_preguntas
+C 10010-10020 La portada. W dice si alguien ha pulsado
+C 10030-10040 Las instrucciones
+C 10050-10060 Una partida de muestra
+C 10070 Y vuelta a empezar, hasta que se pulse
+C 10100 Letrero del autor: pedir el nombre
+C 10105 Se come las teclas pendientes
+C 10110-10120 Pantalla limpia y el titulo
+C 10130 "¿Cuantas casillas?" (3-8). Escribe "sells" por "cells"
+C 10140 Sin escribir nada, 4
+C 10150 Fuera de 3 a 8, lo pregunta otra vez
+C 10155 Lo escribe bien puesto
+C 10160 "¿Cuantos jugadores?" (1-6)
+C 10170 Sin escribir nada, uno
+C 10180 Fuera de 1 a 6, lo pregunta otra vez
+C 10185 Lo escribe bien puesto
+C 10190 "Escribe los nombres, de hasta 5 letras"
+C 10200-10210 El de cada jugador
+C 10220 Sin escribir nada, "Man" y su numero
+C 10230 Se queda con cinco letras
+C 10240 El siguiente
+C 10250 A partir de aqui, N es una menos
+C 10260 Con tres o cuatro casillas no pregunta. SD no se pone nunca: seria para saltarse la pregunta
+C 10270-10290 "¿Usar las teclas de numeros?"
+C 10295 Otra tecla: lo pregunta otra vez
+C 10300-10310 Escribe la respuesta
+C 10320 Preguntas hechas
+B 11000 LA PORTADA
+C 11000 Letrero del autor: el titulo
+R 11000 portada
+C 11010 Pantalla de graficos, azul
+C 11020-11080 "THE", verde: 30 renglones hechos de rayas. Los datos dicen cuanto pintar y cuanto saltar, por turnos. Se pinta el fondo, y las letras quedan huecas
+C 11090-11150 "BRAIN", rojo: 55 renglones, igual
+C 11170-11200 "Desafia el limite de tu memoria", letra a letra y apretadas a seis puntos
+C 11210-11240 El copyright
+C 11241-11244 "Pulsa espacio para empezar", a cinco puntos
+C 11250 Se queda un rato, mirando el boton
+C 11260 Nadie ha pulsado
+B 12000 LAS INSTRUCCIONES
+C 12000 Letrero del autor: instrucciones
+R 12000 instrucciones
+C 12010 Pantalla de textos, verde
+C 12015 Pone en rojo los caracteres 32 a 39: el $ y el & hacen de adorno
+C 12020 El titulo
+C 12030-12040 De que va: recordar las casillas que se encienden y repetirlas en el mismo orden
+C 12050-12060 Como se usa el joystick
+C 12070-12080 Como se usa el teclado
+C 12090 "Pulsa el espacio o el boton"
+C 12100 Un rato para leerlo
+C 12110 Borra la parte de abajo
+C 12120-12130 Un jugador: las casillas nuevas las elige el MSX
+C 12140-12150 Dos o mas: las pone el que acierta
+C 12160 Un rato para leerlo
+C 12170 Borra la parte de abajo
+C 12180-12190 Los puntos: cada acierto da tantos como casillas
+C 12200 "Pon a prueba tu memoria"
+C 12210 Un rato para leerlo
+C 12220 Nadie ha pulsado
+B 13000 LA PARTIDA DE MUESTRA
+C 13000 Letrero del autor: partida de muestra
+R 13000 muestra
+C 13010 De 3 a 8 casillas, al azar, y un jugador que se llama "Demo"
+C 13020-13130 Los datos de esas casillas, como en la linea 1020, pero mirando el boton
+C 13150 Empieza con cinco pasos ya hechos
+C 13160 La pantalla, y deprisa
+C 13165 "Pulsa espacio para empezar"
+C 13170 Ensena la secuencia
+C 13175 "Demo, responde"
+C 13177 Una espera
+C 13180 Los dibujos de las manos que senalan
+C 13190-13200 Paso a paso
+C 13210 Que casilla toca y donde esta
+C 13215 Las de abajo van con el boton apretado: lo ensena en el dibujo
+C 13220 La mano que senala, debajo o encima de la casilla
+C 13230 La dibuja
+C 13240-13245 Enciende la casilla: la mano se invierte y cambian los colores
+C 13250-13260 Su nota, y espera a que acabe
+C 13265 La apaga
+C 13270 La mano, como antes, y quita la que senala
+C 13272 Los puntos
+C 13275 Suelta el boton
+C 13280 El paso siguiente
+C 13285 Una espera
+C 13290 Un paso mas
+C 13300 Hasta llegar a diez
+C 13310 Nadie ha pulsado
+B 18000 LOS CARACTERES
+C 18000 Letrero del autor: caracteres
+R 18000 carga_caracteres
+C 18010-18100 Los dibujos, en las lineas 50000
+C 18110-18113 Ocho parejas: un caracter lleno y el numero de la casilla, calado
+C 18131-18133 Los 32 del dibujo de la palanca, la flecha y las dos marcas del marcador
+C 18140-18150 Los colores de esos caracteres, de ocho en ocho
+C 18160 Listo
+B 19000 ¿HAN PULSADO?
+C 19000 Letrero del autor: mirar si se empieza
+R 19000 mira_si_empieza
+C 19010 El espacio: se juega con el teclado
+C 19015 El boton del joystick 1: con el joystick
+C 19020 Nada
+C 19030 Se llega con RETURN 19030, que olvida de donde venia
+C 19040 Asi que este RETURN sale de la portada, las instrucciones o la muestra enteras
+B 20000 JUGAR
+C 20000 Letrero del autor: jugar
+R 20000 juega
+C 20001 Con uno no hay nada que sortear
+C 20002-20005 Cambia de sitio dos jugadores cinco veces: el orden sale a suertes
+C 20010 La pantalla
+C 20020 Empieza despacio: tempo 50
+C 20030 ¿Varios?
+C 20040-20050 Uno solo: un paso mas, al azar
+C 20060 Ensena la secuencia
+C 20070 y la pide
+C 20080 Bien: otro paso
+C 20090 Mal: se acabo
+C 20100 Letrero del autor: varios
+C 20105 Aun no ha jugado nadie
+C 20110 El primer paso, al azar. PL, quien esta eliminado
+C 20120 Ensena la secuencia
+C 20130 Le toca al siguiente
+C 20132 que no este eliminado
+C 20135 La flecha y su nombre
+C 20140 La pide
+C 20150 Mal: eliminado
+C 20160 "Elige una casilla para anadir"
+C 20170 El que acierta pone el paso siguiente
+C 20180-20190 A la secuencia, y a por otro
+C 20200 Eliminado, con su marca; si es por pasar de 10.000 puntos, con otra
+C 20210 Si quedan dos o mas, siguen
+C 20230-20250 Busca al que queda
+C 20260-20270 "¡Ultimo jugador!"
+C 20280 Ese sigue solo hasta fallar, y los pasos nuevos los pone ya el azar
+B 21000 LA PANTALLA
+C 21000 Letrero del autor: pantalla
+R 21000 pon_la_pantalla
+C 21010 Negra, de 32 columnas, con los caracteres nuevos
+C 21020 El titulo y el copyright
+C 21030 El dibujo de la palanca
+C 21040-21060 Cuantos pasos van, y los jugadores con sus puntos
+C 21070-21100 Las casillas: cuatro por cuatro caracteres
+C 21110-21120 Las manos, en negro
+C 21130 Lista
+B 22000 ENSENAR LA SECUENCIA
+C 22000 Letrero del autor: ensenar la respuesta
+R 22000 ensena
+C 22002 Cuantos pasos van, y borra los avisos
+C 22009 Hace limpieza en los textos, para que no la haga a media musica, y espera
+C 22010 Paso a paso
+C 22020-22022 Invierte la mano y enciende la casilla
+C 22025-22040 Su nota, al tempo de ahora, y espera a que acabe
+C 22045-22050 La apaga
+C 22060 El paso siguiente
+C 22070 El tempo sube de cinco en cinco, hasta 255
+C 22080-22090 Pasado el tope, el tempo a la mitad y las notas el doble de cortas, hasta semifusas
+C 22100 El tempo de la proxima vez
+C 22110-22120 Se come las teclas pendientes
+C 22130 Lista
+B 23000 PEDIR LA RESPUESTA
+C 23000 Letrero del autor: pedir la respuesta
+R 23000 pide
+C 23010 "Responde"
+C 23020 Desde el primer paso
+C 23030 Una casilla
+C 23040 ¿No es la que tocaba?
+C 23041 Los puntos: tantos como casillas, menos con 3 y con 4, que dan uno menos. Al pasar de 10.000 se acaba, con "GOOD"
+C 23042 El siguiente paso
+C 23045 Toda la secuencia bien
+C 23050-23070 Do, mi, sol
+C 23080 Fallo
+C 23090-23095 La melodia del final, a tres voces
+C 23096-23106 La toca entera
+C 23110 Hecho
+B 24000 LEER UNA CASILLA
+C 24000 Letrero del autor: leer una casilla
+R 24000 lee_casilla
+C 24005 ¿Con las teclas de numeros?
+C 24006 Espera una
+C 24007 que sea de una casilla que haya
+C 24008 La 1 es la cero
+C 24010 El dibujo de la palanca
+C 24020 Al apretar o soltar el boton, cambia el dibujo
+C 24030 La direccion y el boton dicen la casilla
+C 24040 Ninguna: sigue mirando
+C 24050-24055 Enciende la casilla
+C 24060-24070 y toca su nota
+C 24075-24080 Espera a que se suelte la palanca
+C 24085-24090 La apaga
+C 24100 Hecho
+B 25000 EL DIBUJO DE LA PALANCA
+C 25000 Letrero del autor: el mapa
+R 25000 dibuja_la_palanca
+C 25005 Con las teclas de numeros no hace falta
+C 25010 Con el boton o sin el
+C 25020-25045 Arriba, izquierda, derecha y abajo: encendidas las que tienen casilla
+C 25050 El boton
+C 25130 Hecho
+B 30000 LA CLASIFICACION
+C 30000 Letrero del autor: el final
+R 30000 clasificacion
+C 30010 Pantalla de textos, verde oscura
+C 30015 Con uno no hay que ordenar
+C 30020-30040 Ordena a los jugadores por puntos
+C 30050-30060 El titulo
+C 30070-30080 Cada uno con sus puntos
+C 30085 Con mas de 10.000, "¡¡Magnifico!!"
+C 30090-30100 Hecho
+B 40000 LOS DATOS
+C 40000 Letrero del autor: titulo 1
+C 40010-40300 "THE", renglon a renglon: pinta, salta, pinta... hasta un 0
+C 40310 Letrero del autor: titulo 2
+C 40320-40840 "BRAIN", igual
+C 50000 Letrero del autor: letras
+C 50010-50080 Los numeros del 1 al 8, calados
+C 50090-50480 El dibujo de la palanca, encendido y apagado, y las dos marcas de quien ya no juega
+C 50570-50640 La flecha del que juega
+C 50650 Letrero del autor: colores
+C 50660 Los colores de esos caracteres
+C 53000 Letrero del autor: 3 casillas
+C 53010 Que casilla da cada direccion, sin boton y con el. -1, ninguna
+C 53020 Donde va cada mano
+C 53030 Donde va cada casilla
+C 53040 Color, caracter y nota: do, mi, sol
+C 53050 Que direcciones se encienden
+C 54000-54050 4 casillas: anade el si, abajo
+C 55000-55050 5 casillas: anade el do agudo, con el boton
+C 56000-56050 6 casillas: el do y el mi agudos, con el boton y a los lados
+C 57000-57050 7 casillas: anade el sol agudo
+C 58000-58050 8 casillas: anade el si agudo
+C 60000 Letrero del autor: sprites
+C 60010 La mano abierta
+C 60020 La misma, al reves: es la que se ve al encender la casilla
+C 60030 La mano que senala hacia arriba
+C 60040 La mano que senala hacia abajo
+V A donde empieza una tabla de la pantalla
+V D un byte de los datos
+V D$ un byte de los datos, en texto
+V R la R de FNR(Z), un numero al azar de 0 a Z
+V AS# la palabra AS de OPEN, no es una variable
+V I contador
+V J contador
+V K una direccion de la palanca: encendida o no
+V KS que casilla da cada direccion de la palanca, sin boton y con el
+V L cuantos jugadores quedan
+V L$ lo que dura cada nota
+V ML$ el dibujo del boton
+V MS$ el dibujo de una direccion de la palanca
+V MT que direcciones se encienden, sin boton y con el
+V N cuantas casillas hay, menos una
+V NM$ el nombre de cada jugador
+V NN cuantos pasos tiene ya la secuencia
+V P a quien le toca
+V PD con que se juega: 0 cursores, 1 joystick, 2 numeros
+V PL quien esta eliminado
+V PN cuantos jugadores hay
+V PX columna de cada mano
+V PY linea de cada mano
+V RF si toca pintar o saltar
+V RI si ha acertado
+V RR si se ha pasado de 10.000 puntos
+V S una casilla, o hacia donde empuja la palanca
+V SC el color de cada casilla
+V SC$ el caracter de cada casilla
+V SD no se pone nunca: siempre cero
+V SM$ la nota de cada casilla
+V SP que mano se dibuja
+V SP$ los cuatro dibujos de sprite
+V SQ la secuencia
+V ST si el boton esta apretado
+V SX columna de cada casilla
+V SY fila de cada casilla
+V T si el boton esta apretado ahora
+V TM$ el tempo
+V TN los puntos de cada jugador
+V W para todo un poco; al volver de la portada, si han pulsado
+V W$ para todo un poco
+V W1 un jugador, al sortear el orden
+V W1$ la melodia del final: primera voz
+V W2 el otro jugador, al sortear el orden
+V W2$ la melodia del final: segunda voz
+V W3$ la melodia del final: tercera voz
+V W4$ la melodia del final: primera voz, el remate
+V W5$ la melodia del final: segunda voz, el remate
+V W6$ la melodia del final: tercera voz, el remate
+V X una columna
+V Y una linea
+V Z la letra de DEF FNR(Z), y el boton
